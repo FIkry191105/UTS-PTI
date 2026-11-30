@@ -1,58 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kos Makmur
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Deskripsi Aplikasi
 
-## About Laravel
+**Kos Makmur** adalah aplikasi web manajemen rumah kos berbasis Laravel untuk mengelola data tipe kamar, ketersediaan kamar, data penghuni, serta pencatatan tagihan dan pembayaran sewa bulanan. Aplikasi ini dilengkapi pembagian hak akses antara **Admin** dan **Petugas**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Autentikasi & Hak Akses Berbasis Role**
+  - Login dan logout menggunakan Laravel UI (registrasi publik dinonaktifkan; akun dibuat melalui seeder).
+  - Pembagian peran **Admin** (akses penuh termasuk CRUD master data dan hapus data) dan **Petugas** (akses operasional harian).
+- **Dashboard Ringkasan**
+  - Menampilkan jumlah kamar kosong, kamar terisi, jumlah tagihan belum bayar, total pemasukan bulan berjalan, serta daftar tagihan yang belum lunas.
+- **Manajemen Tipe Kamar**
+  - Mengelola daftar tipe kamar, harga sewa per bulan, dan fasilitas kamar.
+- **Manajemen Kamar**
+  - Mengelola nomor kamar, relasi tipe kamar, dan status kamar (`kosong` / `terisi`) yang otomatis tersinkronisasi saat penghuni masuk atau keluar.
+- **Manajemen Penghuni**
+  - Pencatatan penghuni baru (nama, no. HP, NIK, kamar, tanggal masuk), pembaruan data penghuni, serta proses keluar penghuni yang otomatis mengembalikan status kamar menjadi `kosong`.
+- **Manajemen Pembayaran**
+  - Pembuatan tagihan bulanan otomatis untuk seluruh penghuni aktif tanpa duplikat (`generate`), filter tagihan berdasarkan bulan, tahun, dan status (`belum` / `lunas`), serta pencatatan pelunasan tagihan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Cara Menjalankan Aplikasi
 
-## Learning Laravel
+### Prasyarat
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP `^8.3`
+- Composer
+- Node.js & NPM (opsional, untuk build aset Vite)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Langkah Instalasi
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. **Clone / masuk ke direktori proyek**
+   ```bash
+   cd kos
+   ```
 
-## Agentic Development
+2. **Install dependensi PHP**
+   ```bash
+   composer install
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+3. **Konfigurasi file `.env`**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *(Di Windows Command Prompt/PowerShell, gunakan `copy .env.example .env`)*
 
-```bash
-composer require laravel/boost --dev
+   Secara default, `.env.example` menggunakan **SQLite**. Pastikan file `database/database.sqlite` tersedia jika belum ada.
 
-php artisan boost:install
-```
+4. **Jalankan migrasi dan seeder**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+5. **Install dan build aset frontend (opsional)**
+   ```bash
+   npm install
+   npm run build
+   ```
 
-## Contributing
+6. **Jalankan server lokal**
+   ```bash
+   php artisan serve
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+7. **Akses aplikasi**
+   Buka `http://localhost:8000` di browser dan login menggunakan akun demo hasil seeder:
+   - **Admin**: `admin@kos.test` / `password`
+   - **Petugas**: `petugas@kos.test` / `password`
 
-## Code of Conduct
+## Teknologi yang Digunakan
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Backend**: PHP `^8.3`, Laravel Framework `^13.17`, Laravel UI `^4.6`
+- **Frontend**: Blade Template, Bootstrap 5 (`5.3.3` via CDN & `^5.2.3`), Vite `^8.0.0`, Sass, Tailwind CSS `^4.0.0`
+- **Database**: SQLite (default pada `.env.example`)
+- **Pengembangan & Pengujian**: PHPUnit `^12.5.12`, Laravel Pint `^1.27`, Laravel Pail `^1.2.5`, FakerPHP
 
-## Security Vulnerabilities
+## Nama Anggota Kelompok
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Alfard Muhammad Mahardika - 10124167
+2. Muhammad Fikry Nawfal Robbani - 10124176
